@@ -3,14 +3,26 @@ name: WeCom push test
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   send-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Send test message to WeCom
         env:
-          WECom_CORP_ID: ${{ secrets.WECOM_CORP_ID }}
-          WECom_APP_SECRET: ${{ secrets.WECOM_APP_SECRET }}
-          WECom_AGENT_ID: ${{ secrets.WECOM_AGENT_ID }}
-          WECom_TOUSER: ${{ secrets.WECOM_TOUSER }}
-        run: python3 scripts/wecom_send_test.py
+          WECOM_CORP_ID: ${{ secrets.WECOM_CORP_ID }}
+          WECOM_APP_SECRET: ${{ secrets.WECOM_APP_SECRET }}
+          WECOM_AGENT_ID: ${{ secrets.WECOM_AGENT_ID }}
+          WECOM_TOUSER: ${{ secrets.WECOM_TOUSER }}
+        run: python scripts/wecom_send_test.py
